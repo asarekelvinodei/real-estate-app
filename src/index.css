@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GLOBAL DEFAULTS
+========================= */
+:root{
+  /* Brand colors — tuned to your app palette (used by components below) */
+  --brand: #0f766e;        /* teal/green - primary */
+  --brand-600: #0b6b58;
+  --muted: #6b7280;
+  --ink: #111827;
+  --surface: rgba(255,255,255,0.96);
+  --glass: rgba(255,255,255,0.72);
+  --shadow: 0 8px 30px rgba(9,30,20,0.06);
+}
+
+/* keep body defaults you had */
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background-color: #ffffff;
+}
+
+/* convenience utility classes used in Navbar */
+.text-brand { color: var(--brand); }
+.bg-brand { background-color: var(--brand); }
+.brand-surface { background: linear-gradient(180deg, rgba(15,118,110,0.06), rgba(15,118,110,0.03)); }
+
+/* =========================
+   FADE / SCALE
+========================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+
+/* =========================
+   SLIDE IN
+========================= */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slideIn { animation: slideIn 0.3s ease-out; }
+
+/* =========================
+   PAGE TRANSITIONS
+========================= */
+@keyframes pageFade { from { opacity:0; transform: translateY(12px)} to{opacity:1; transform:translateY(0)} }
+.animate-pageFade { animation: pageFade 0.4s ease-out; }
+
+.page { transition: opacity 0.35s ease, transform 0.35s ease; }
+.page-enter { opacity: 1; transform: translateY(0); }
+.page-exit { opacity: 0; transform: translateY(12px); }
+
+/* =========================
+   STAGGER
+========================= */
+.animate-stagger { opacity: 0; transform: translateY(16px); animation: staggerFade 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s }
+.delay-2 { animation-delay: 0.25s }
+.delay-3 { animation-delay: 0.4s }
+.delay-4 { animation-delay: 0.55s }
+@keyframes staggerFade { to { opacity:1; transform: translateY(0); } }
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+.reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+/* =========================
+   FILTER / MODAL ANIMATIONS
+========================= */
+@keyframes slideDown { from{opacity:0; transform:translateY(-12px)} to{opacity:1; transform:translateY(0)} }
+.animate-slide-down { animation: slideDown 0.25s ease-out; }
+
+@keyframes scaleIn { from{opacity:0; transform:scale(0.96)} to{opacity:1; transform:scale(1)} }
+.animate-scale-in { animation: scaleIn 0.18s ease-out; }
+
+/* =========================
+   MODAL ROOT
+========================= */
+.modal-root { position: fixed; inset: 0; display: grid; place-items: center; z-index: 9999; }
+
+/* ===== Micro Animations ===== */
+@keyframes fadeUp { from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:translateY(0)} }
+.animate-fade-up { animation: fadeUp 0.9s ease-out forwards; }
+.animate-delay-1 { animation-delay: 0.15s; }
+.animate-delay-2 { animation-delay: 0.3s; }
+.animate-delay-3 { animation-delay: 0.45s; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+/* optional small tweaks for navbar/drawer */
+@keyframes drawerIn { from { transform: translateX(16px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
+aside[role="dialog"] > * { animation: drawerIn 260ms ease; }
+
+/* =========================
+   NEW: Drawer styling (elegant, brand-focused)
+========================= */
+
+/* panel visual */
+.drawer-panel {
+  background: linear-gradient(180deg, var(--surface), rgba(250,250,250,0.94));
+  border-left: 1px solid rgba(15,118,110,0.06);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* header text color */
+.drawer-panel .text-ink { color: var(--ink); }
+
+/* divider area: base line (subtle) */
+.drawer-divider {
+  position: relative;
+  height: 1px;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* animated expanding bar (hidden by default) */
+.drawer-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, rgba(11,107,88,0.12), var(--brand));
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms;
+  opacity: 0;
+}
+
+/* when drawer is open, expand the divider */
+.drawer-open .drawer-divider::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* drawer footer visual tweaks */
+.drawer-footer {
+  background: linear-gradient(180deg, transparent, rgba(250,250,250,0.4));
+}
+
+/* CTA styles in footer */
+.drawer-footer a {
+  font-weight: 600;
+}
+
+/* subtle hover effect for items inside drawer */
+.drawer-panel nav a:hover {
+  color: var(--brand);
+}
+
+/* refined rounded corners and inner shadow */
+.drawer-panel {
+  border-top-left-radius: 1rem; /* rounded-tl-2xl */
+  border-bottom-left-radius: 1rem; /* rounded-bl-2xl */
+}
+
+/* responsive tweak: slightly narrower on small wide screens */
+@media (min-width:1100px){
+  .drawer-panel { max-width: 420px; width: 36%; }
+}
+
+/* tiny style for muted text */
+.text-muted { color: var(--muted); }
+
+/* ensure focus outlines are visible and elegant */
+.drawer-panel a:focus,
+.drawer-panel button:focus {
+  outline: 2px solid rgba(15,118,110,0.12);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* ===============================
+   Dark mode variables & brand
+   =============================== */
+:root {
+  --brand: #0f766e;
+  --muted: #6b7280;
+  --ink: #111827;
+  --surface: #ffffff;
+  --text-color: var(--ink);
+  --muted-color: var(--muted);
+}
+
+/* when dark mode is active, these vars are changed by Topbar via JS */
+:root.dark, .dark {
+  --text-color: #e6eef2;
+  --muted-color: #9CA3AF;
+  --surface: #0b1220;
+}
+
+/* apply default text color using var so dark mode keeps readability */
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text-color);
+  background-color: var(--surface);
+}
+
+/* shorthand utility classes used in admin UI */
+.text-primary { color: var(--brand); }
+.bg-primary { background-color: var(--brand); }
+.text-muted { color: var(--muted-color); }
+.text-ink { color: var(--text-color); }
+
+/* Keep your existing animations (copied/preserved) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.animate-slideIn { animation: slideIn 0.3s ease-out; }
+
+@keyframes pageFade { from { opacity:0; transform: translateY(12px)} to{opacity:1; transform:translateY(0)} }
+.animate-pageFade { animation: pageFade 0.4s ease-out; }
+
+.page { transition: opacity 0.35s ease, transform 0.35s ease; }
+.page-enter { opacity: 1; transform: translateY(0); }
+.page-exit { opacity: 0; transform: translateY(12px); }
+
+.animate-stagger { opacity: 0; transform: translateY(16px); animation: staggerFade 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s }
+.delay-2 { animation-delay: 0.25s }
+.delay-3 { animation-delay: 0.4s }
+.delay-4 { animation-delay: 0.55s }
+@keyframes staggerFade { to { opacity:1; transform: translateY(0); } }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+@keyframes drawerIn { from { transform: translateX(16px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
+aside[role="dialog"] > * { animation: drawerIn 260ms ease; }
+
+/* Drawer visuals + divider animation */
+.drawer-panel {
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(250,250,250,0.94));
+  border-left: 1px solid rgba(15,118,110,0.06);
+  box-shadow: 0 8px 30px rgba(9,30,20,0.06);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+}
+.drawer-divider {
+  position: relative;
+  height: 2px;
+  background: rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+.drawer-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, rgba(11,107,88,0.12), var(--brand));
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 420ms;
+  opacity: 0;
+}
+/* show divider when drawer-open class is present on the aside container */
+.drawer-open .drawer-divider::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* dark adjustments to drawer */
+.dark .drawer-panel {
+  background: linear-gradient(180deg, rgba(11,17,32,0.8), rgba(9,12,22,0.9));
+  border-left: 1px solid rgba(255,255,255,0.03);
+}
+
+/* small utility fallback */
+.text-muted { color: var(--muted-color); }
